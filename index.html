@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#040914">
+  <title>2027 元旦快乐 · GASPACK ENERGY</title>
+  <meta name="description" content="秦统彪 (Tony) 携 GASPACK ENERGY 恭祝您 2027 元旦快乐，深海同舟，聚能致远。Happy New Year 2027 from GASPACK ENERGY.">
+
+  <!-- Open Graph & WeChat Share Card Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 元旦快乐 · GASPACK ENERGY 专属贺卡">
+  <meta property="og:description" content="秦统彪 (Tony) 携 GASPACK ENERGY 敬贺 · 轻触开启 2027 新年专属祝福">
+  <meta property="og:image" content="https://easonching.github.io/gaspack-2027-newyear/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+
+  <!-- Optional Editorial Google Fonts (non-blocking with graceful local fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/card.css">
+</head>
+<body>
+  <!-- Hidden first image for legacy WeChat thumbnail crawler fallback -->
+  <img src="./assets/og-cover.png" alt="GASPACK ENERGY 2027 New Year Greeting" class="sr-only" width="1200" height="630">
+
+  <!-- 60fps Deep-Sea Starlight, Ocean Light Trails & Fireworks Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- ============================================================
+         STAGE 1: EMBOSSED BLACK-GOLD ENVELOPE COVER
+         ============================================================ -->
+    <section id="envelopeStage" class="envelope-stage" aria-label="2027 新年贺卡封套">
+      <div class="envelope-top-mark">
+        <span class="envelope-brand-kicker">GASPACK ENERGY</span>
+        <span class="envelope-year-sub">2027 · NEW YEAR INVITATION</span>
+      </div>
+
+      <div class="envelope-frame">
+        <div class="envelope-inner-border" aria-hidden="true"></div>
+
+        <!-- Architectural V-Flap Seam -->
+        <div class="envelope-flap" aria-hidden="true">
+          <svg viewBox="0 0 380 220" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="flapFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14294f" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#09152b" stop-opacity="0.22"/>
+              </linearGradient>
+              <linearGradient id="flapStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d9b66c" stop-opacity="0.06"/>
+                <stop offset="50%" stop-color="#f6e1a7" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="#d9b66c" stop-opacity="0.06"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 380,0 190,192" fill="url(#flapFill)" />
+            <polyline points="0,0 190,192 380,0" fill="none" stroke="url(#flapStroke)" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div class="envelope-content">
+          <img
+            src="./assets/logo-dark-mode.png"
+            alt="GASPACK ENERGY TECHNOLOGY PTE. LTD."
+            class="envelope-mini-logo"
+            width="280"
+            height="165"
+          >
+
+          <p class="envelope-to-label">致 · TO</p>
+          <h1 id="coverRecipientZh" class="envelope-recipient-zh">亲爱的朋友</h1>
+          <p id="coverRecipientEn" class="envelope-recipient-en"></p>
+          <p class="envelope-greeting-hint">您有一份 2027 元旦专属祝福待启封</p>
+
+          <div class="seal-wrap">
+            <button id="openCardBtn" class="wax-seal-btn" type="button" aria-label="开启 2027 元旦贺卡">
+              <img
+                src="./assets/mark-gold.png"
+                alt="开启封蜡"
+                class="wax-seal-mark"
+                width="96"
+                height="86"
+              >
+            </button>
+            <button id="openCtaBtn" class="open-cta-btn" type="button">
+              <span>轻触开启 2027</span>
+              <span aria-hidden="true">·</span>
+              <span>OPEN</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="envelope-footer-note">SINGAPORE &nbsp;·&nbsp; SHANGHAI</p>
+    </section>
+
+    <!-- ============================================================
+         STAGE 2: OPENED LUXURY 2027 BILINGUAL GREETING CARD
+         ============================================================ -->
+    <article id="cardStage" class="card-stage" aria-label="2027 元旦贺卡正文">
+      <div class="luxury-card">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+        <!-- 1. Brand Header -->
+        <header class="card-header reveal-item reveal-1">
+          <img
+            src="./assets/logo-dark-mode.png"
+            alt="GASPACK ENERGY TECHNOLOGY PTE. LTD."
+            class="card-logo"
+            width="420"
+            height="248"
+          >
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-diamond">✦ &nbsp;2027 NEW YEAR GREETING&nbsp; ✦</span>
+          </div>
+        </header>
+
+        <!-- 2. Hero 2027 Monument -->
+        <section class="year-hero reveal-item reveal-2">
+          <div class="year-numeral" aria-label="2027">2027</div>
+          <h2 id="headlineZh" class="hero-headline-zh">深海同舟 · 聚能致远</h2>
+          <p id="headlineEn" class="hero-headline-en">NAVIGATING THE DEEP · POWERING 2027</p>
+        </section>
+
+        <!-- 3. Personalized Salutation & Bilingual Blessing -->
+        <section class="message-section reveal-item reveal-3">
+          <div class="salutation-block">
+            <p id="salutationZh" class="salutation-zh">致 亲爱的朋友：</p>
+            <p id="salutationEn" class="salutation-en">Dear Friend,</p>
+          </div>
+
+          <p id="blessingZh" class="blessing-zh"></p>
+          <p id="blessingEn" class="blessing-en"></p>
+
+          <div id="personalNoteBox" class="personal-note-box" hidden>
+            <p class="personal-note-label">✦ 专属寄语 · Personal Note</p>
+            <p id="personalNoteText" class="personal-note-text"></p>
+          </div>
+        </section>
+
+        <!-- 4. Joint Personal & Corporate Signature -->
+        <section class="signature-section reveal-item reveal-4">
+          <p id="signatureZh" class="signature-zh">秦统彪 (Tony) 携 GASPACK ENERGY 敬贺</p>
+          <p id="signatureEn" class="signature-en">Warm Wishes from Tony &amp; GASPACK ENERGY</p>
+          <p class="signature-date">2027 · 元旦 · NEW YEAR’S DAY</p>
+        </section>
+
+        <!-- 5. 2027 Fortune Draw Easter Egg -->
+        <section id="fortuneSection" class="fortune-section reveal-item reveal-5" aria-label="2027 新年好运签">
+          <p class="fortune-kicker">✦ 2027 FORTUNE DRAW ✦</p>
+
+          <div id="fortuneIntro">
+            <p class="fortune-prompt-zh">启航 2027 · 抽取您的新年好运签</p>
+            <p class="fortune-prompt-en">Draw a bilingual maritime blessing for the new year</p>
+            <button id="drawFortuneBtn" class="fortune-draw-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+              </svg>
+              <span>抽取 2027 好运签</span>
+            </button>
+          </div>
+
+          <div id="fortuneResult" class="fortune-result" hidden aria-live="polite">
+            <span id="fortuneBadge" class="fortune-badge">NO. 01 · 上上签</span>
+            <h3 id="fortuneTitleZh" class="fortune-title-zh">乘风破浪</h3>
+            <p id="fortuneTitleEn" class="fortune-title-en">Smooth Sailing</p>
+            <p id="fortuneVerseZh" class="fortune-verse-zh"></p>
+            <p id="fortuneVerseEn" class="fortune-verse-en"></p>
+            <button id="redrawFortuneBtn" class="fortune-redraw-btn" type="button">
+              <span>再抽一签 · Draw Again</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. Corporate Footer -->
+        <footer class="card-footer reveal-item reveal-6">
+          <p class="footer-scope">Offshore &amp; LNG Systems Integration · FPSO · FLNG · FSO</p>
+          <a
+            href="https://www.gaspackenergy.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-website"
+          >
+            <span>www.gaspackenergy.com</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+          <p class="footer-cities">SINGAPORE &nbsp;·&nbsp; SHANGHAI</p>
+          <p class="footer-copy">&copy; 2027 GASPACK ENERGY TECHNOLOGY PTE. LTD.</p>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <script src="./js/codec.js"></script>
+  <script src="./js/canvas-fx.js"></script>
+  <script src="./js/card.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#040914">
+  <title>2027 元旦专属发卡器 · GASPACK ENERGY</title>
+  <meta name="description" content="GASPACK ENERGY 2027 元旦贺卡批量专属链接生成工具">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/maker.css">
+</head>
+<body>
+  <main class="maker-shell">
+    <header class="maker-header">
+      <img
+        src="./assets/logo-dark-mode.png"
+        alt="GASPACK ENERGY"
+        class="maker-logo"
+        width="320"
+        height="189"
+      >
+      <h1 class="maker-title">2027 元旦专属发卡器</h1>
+      <p class="maker-subtitle">
+        为每位客户与朋友生成带有专门称呼与可选专属寄语的黑金动态贺卡链接，一键复制微信转发
+      </p>
+      <span class="privacy-badge">
+        <span>🔒 纯本地浏览器编码生成 · 好友名单不会上传或写入代码仓库</span>
+      </span>
+    </header>
+
+    <!-- Global Settings -->
+    <section class="panel" aria-label="发件人与模板设置">
+      <div class="panel-heading">
+        <h2 class="panel-title">一、落款与祝福模板</h2>
+        <span class="panel-hint">修改后自动保存至当前浏览器</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="senderZhInput">中文 / 显示落款（默认：秦统彪 (Tony)）</label>
+          <input id="senderZhInput" class="input" type="text" placeholder="秦统彪 (Tony)" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="senderEnInput">英文落款（默认：Tony）</label>
+          <input id="senderEnInput" class="input" type="text" placeholder="Tony" maxlength="60">
+        </div>
+      </div>
+
+      <div id="templateGrid" class="template-grid" role="radiogroup" aria-label="选择双语祝福模板"></div>
+
+      <div class="tpl-preview-box">
+        <div id="tplPreviewZh"></div>
+        <div id="tplPreviewEn" class="tpl-preview-en"></div>
+      </div>
+
+      <details class="advanced-row">
+        <summary class="advanced-summary">高级设置：自定义贺卡基础网址（默认自动识别当前公网地址）</summary>
+        <div class="advanced-body field">
+          <label for="baseUrlInput">贺卡基础 URL（如后续绑定了 https://newyear.gaspackenergy.com/ 可在此修改）</label>
+          <input id="baseUrlInput" class="input" type="url" placeholder="https://easonching.github.io/gaspack-2027-newyear/">
+        </div>
+      </details>
+    </section>
+
+    <!-- Generator Workspace -->
+    <section class="panel" aria-label="生成专属链接">
+      <div class="panel-heading">
+        <h2 class="panel-title">二、生成好友专属链接</h2>
+        <div class="mode-tabs" role="tablist">
+          <button id="tabBatch" class="mode-tab is-active" type="button" role="tab" aria-selected="true">批量名单模式</button>
+          <button id="tabSingle" class="mode-tab" type="button" role="tab" aria-selected="false">单条精调与预览</button>
+        </div>
+      </div>
+
+      <!-- Batch Pane -->
+      <div id="paneBatch" class="tab-pane">
+        <div class="field">
+          <label for="batchTextarea">
+            每行一位朋友：支持 <code>称呼</code>、<code>称呼 | 专属寄语</code> 或 <code>中文称呼 / English Name | 专属寄语</code>（也支持从 Excel 直接粘贴两列）
+          </label>
+          <textarea
+            id="batchTextarea"
+            class="textarea"
+            placeholder="例如：&#10;王总 / Mr. Wang | 感谢今年在 FPSO 项目上的信任与支持，2027 继续携手！&#10;李经理 | 祝新岁乘风破浪、业务长虹&#10;张工&#10;David Tan | Thank you for your partnership in 2026!"
+          ></textarea>
+        </div>
+
+        <div class="btn-row" style="margin-top: 12px;">
+          <button id="loadDemoBtn" class="btn btn-outline btn-sm" type="button">填入示例名单体验</button>
+          <button id="clearBatchBtn" class="btn btn-ghost btn-sm" type="button">清空名单</button>
+        </div>
+
+        <div class="results-toolbar">
+          <span id="resultsCount" class="results-count">在上方输入名单后自动实时生成</span>
+          <button id="copyAllBtn" class="btn btn-outline btn-sm" type="button" disabled>一键复制全部清单</button>
+        </div>
+
+        <div id="resultsList" class="results-list"></div>
+      </div>
+
+      <!-- Single Pane -->
+      <div id="paneSingle" class="tab-pane" hidden>
+        <div class="single-layout">
+          <div>
+            <div class="field">
+              <label for="singleNameInput">朋友称呼（可选用 / 分隔中英文，如：王总 / Mr. Wang）</label>
+              <input id="singleNameInput" class="input" type="text" placeholder="例如：王总 / Mr. Wang" maxlength="80">
+            </div>
+
+            <div class="field" style="margin-top: 14px;">
+              <label for="singleNoteInput">专属寄语（选填，留空则只显示上方所选祝福模板正文）</label>
+              <textarea
+                id="singleNoteInput"
+                class="textarea"
+                style="min-height: 112px;"
+                placeholder="例如：感谢今年在项目上的大力支持，期待 2027 年继续并肩同行！"
+                maxlength="260"
+              ></textarea>
+            </div>
+
+            <div class="single-url-box">
+              <span class="panel-hint">已生成专属链接（地址栏自动隐藏中文明文称呼）：</span>
+              <div id="singleUrlPreview" class="result-url"></div>
+              <div class="btn-row">
+                <button id="singleCopyWechatBtn" class="btn btn-gold" type="button">复制微信话术 + 链接</button>
+                <button id="singleCopyUrlBtn" class="btn btn-outline" type="button">仅复制链接</button>
+                <a id="singleOpenPreviewLink" href="./" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">新窗口预览</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-preview-shell">
+            <div class="phone-preview-bar">
+              <span>手机竖屏实时预览</span>
+              <button id="refreshPreviewBtn" class="btn btn-ghost btn-sm" type="button" style="padding: 3px 9px; font-size: 11px;">重新拆封预览</button>
+            </div>
+            <iframe
+              id="phonePreviewIframe"
+              class="phone-preview-iframe"
+              title="2027 元旦贺卡实时预览"
+              src="./"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WeChat Forwarding Tips -->
+    <section class="panel" aria-label="微信转发小贴士">
+      <div class="panel-heading">
+        <h2 class="panel-title">三、微信转发最佳实践</h2>
+      </div>
+      <ul class="tips-list">
+        <li>
+          <span class="tip-num">1</span>
+          <span><strong>高效群发/私聊：</strong>点击每位朋友右侧的「复制微信话术」，直接粘贴到微信对话框发送即可，系统会自动标记「已复制 ✓」防止漏发或重发。</span>
+        </li>
+        <li>
+          <span class="tip-num">2</span>
+          <span><strong>展示精致转发卡片：</strong>若希望在微信里以带标题和黑金缩略图的“网页卡片”形式发给重要客户，可先把该朋友的专属链接发到自己微信「文件传输助手」，点开后按右上角 <code>···</code> → 转发给对应朋友。</span>
+        </li>
+        <li>
+          <span class="tip-num">3</span>
+          <span><strong>临时手改链接应急：</strong>在手机外出不方便打开发卡器时，也可以直接在主网址后拼接 <code>?to=张总</code>，打开后同样会自动显示「致 张总」。</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/codec.js"></script>
+  <script src="./js/maker.js"></script>
+</body>
+</html>
